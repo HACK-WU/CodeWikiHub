@@ -1,0 +1,86 @@
+[
+  {
+    "id": "V0",
+    "name": "批量写入 6 条",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "id": "V4-CONTAIN_ANY 单值",
+    "name": "tags CONTAIN_ANY ('api')",
+    "ok": true,
+    "detail": {
+      "ids": [
+        "d1",
+        "d2",
+        "d6"
+      ],
+      "期望": [
+        "d1",
+        "d2",
+        "d6"
+      ]
+    }
+  },
+  {
+    "id": "V4-CONTAIN_ANY 多值(OR)",
+    "name": "tags CONTAIN_ANY ('api','采集下发')",
+    "ok": true,
+    "detail": {
+      "ids": [
+        "d1",
+        "d2",
+        "d3",
+        "d6"
+      ],
+      "期望": [
+        "d1",
+        "d2",
+        "d3",
+        "d6"
+      ]
+    }
+  },
+  {
+    "id": "V4-CONTAIN_ALL 双值",
+    "name": "tags CONTAIN_ALL ('api','decision')",
+    "ok": true,
+    "detail": {
+      "ids": [
+        "d1"
+      ],
+      "期望": [
+        "d1"
+      ]
+    }
+  },
+  {
+    "id": "V5",
+    "name": "中文标签 + and scope",
+    "ok": true,
+    "detail": {
+      "ids": [
+        "d3"
+      ],
+      "expr": "tags CONTAIN_ANY ('采集下发') AND scope = 's1'"
+    }
+  },
+  {
+    "id": "V6",
+    "name": "listIds 按数组过滤",
+    "ok": false,
+    "detail": "c.listIdsSync is not a function"
+  },
+  {
+    "id": "V7",
+    "name": "NOT CONTAIN_ANY = 无标签",
+    "ok": false,
+    "detail": "Invalid filter [NOT (tags CONTAIN_ANY ('api','decision','采集下发'))]: syntax error [1 10 mismatched input 'CONTAIN_ANY' expecting {')', ','}]"
+  },
+  {
+    "id": "V8",
+    "name": "deleteByFilter 按数组删",
+    "ok": false,
+    "detail": "c.listIdsSync is not a function"
+  }
+]

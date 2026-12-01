@@ -1,0 +1,103 @@
+{
+  "results": [
+    {
+      "id": "V1",
+      "name": "ARRAY_STRING 字段建表",
+      "ok": true,
+      "detail": "schema 创建成功"
+    },
+    {
+      "id": "V2",
+      "name": "ARRAY_STRING + INVERT 倒排索引",
+      "ok": true,
+      "detail": "索引参数被接受"
+    },
+    {
+      "id": "V3",
+      "name": "写入数组/空数组/缺字段",
+      "ok": false,
+      "detail": [
+        "undefined:",
+        "undefined:",
+        "undefined:",
+        "undefined:",
+        "undefined:"
+      ]
+    },
+    {
+      "id": "V3b",
+      "name": "读回",
+      "ok": false,
+      "detail": "(got ?? []).map is not a function"
+    },
+    {
+      "id": "V4-ANY",
+      "name": "filter: tags ANY 'api'",
+      "ok": false,
+      "detail": "Invalid filter [tags ANY 'api']: syntax error [1 5 no viable alternative at input 'tagsANY']"
+    },
+    {
+      "id": "V4-CONTAINS",
+      "name": "filter: tags CONTAINS 'api'",
+      "ok": false,
+      "detail": "Invalid filter [tags CONTAINS 'api']: syntax error [1 5 no viable alternative at input 'tagsCONTAINS']"
+    },
+    {
+      "id": "V4-contains()",
+      "name": "filter: contains(tags, 'api')",
+      "ok": false,
+      "detail": "Invalid filter [contains(tags, 'api')]: syntax error [1 21 mismatched input '<EOF>' expecting {'<=', '>=', '!=', '<', '>', '='}]"
+    },
+    {
+      "id": "V4-array_contains",
+      "name": "filter: array_contains(tags, 'api')",
+      "ok": false,
+      "detail": "Invalid filter [array_contains(tags, 'api')]: syntax error [1 27 mismatched input '<EOF>' expecting {'<=', '>=', '!=', '<', '>', '='}]"
+    },
+    {
+      "id": "V4-IN",
+      "name": "filter: 'api' IN tags",
+      "ok": false,
+      "detail": "Invalid filter ['api' IN tags]: syntax error [1 9 no viable alternative at input 'INtags']"
+    },
+    {
+      "id": "V4-等号",
+      "name": "filter: tags = 'api'",
+      "ok": false,
+      "detail": "Analyze SQL info failed: Contain_* rel expr only works with array data type and array data type only works with contain_* op. filter: tags=a"
+    },
+    {
+      "id": "V4-LIKE 通配",
+      "name": "filter: tags LIKE '%api%'",
+      "ok": false,
+      "detail": "Execute plan failed (query): filter to data type is not supported41"
+    },
+    {
+      "id": "V5",
+      "name": "中文标签过滤",
+      "ok": false,
+      "detail": "跳过（V4 无可用语法）"
+    },
+    {
+      "id": "V7",
+      "name": "检索结果直接投影 tags 字段",
+      "ok": true,
+      "detail": [
+        {
+          "id": "d1",
+          "tags": [
+            "api",
+            "decision"
+          ]
+        },
+        {
+          "id": "d2",
+          "tags": [
+            "api"
+          ]
+        }
+      ]
+    }
+  ],
+  "accepted": []
+}

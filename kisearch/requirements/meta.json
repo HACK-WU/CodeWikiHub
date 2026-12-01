@@ -3700,6 +3700,74 @@
       "role": "standalone",
       "parent_id": null,
       "child_ids": []
+    },
+    "aux-vector-to-local-match": {
+      "id": "REQ-20261130-001",
+      "feature": "取消三个内置 tag（ki-search/ki-relation/ki-path）+ 用户标签改数组字段",
+      "created": "2026-11-30 19:31:34",
+      "updated": "2026-12-01 10:57:17",
+      "status": "草案",
+      "tags": [
+        "检索",
+        "向量",
+        "重构"
+      ],
+      "version": 6,
+      "depends_on": [
+        "REQ-20261201-001"
+      ],
+      "changelog": [
+        "初始创建",
+        "2026-11-30 19:32:56 v2: 完成需求文档（含现状取证/影响面/负向/验收/批次）",
+        "2026-11-30 19:36:12 v3: 复核修正：全库 group 1291 条、辅助向量 22246 条(44.2%)、逐 scope 性能实测、补 §4.6 风险与 §4.7 FTS 选型对比、N11-N14",
+        "2026-12-01 09:44:49 v4: v4：范围扩大到三个内置 tag 全删；tags 字段改 ARRAY_STRING（原型验证通过）；chunk 前缀方案撤销；新增 N15-N18 与 B1-B5",
+        "2026-12-01 09:53:10 v5: v4.1：修正 vectorListTags 误列为删除（ki tag list 仍依赖）；修正前端 ki-search 引用 3 处（resourcesPage 是 Skill 名非 tag）；补 schema 变更风险（schemaAssert 未生效，旧库不会 fail-loud）",
+        "2026-12-01 10:57:17 v6: FIX-3 拆为独立需求 REQ-20261201-001（zvec-engine 数组字段支持）；contentVectorTags 采纳删除建议；schema 版本校验采纳"
+      ],
+      "commits": [],
+      "branch": null,
+      "docs": [
+        {
+          "path": "requirement.md",
+          "type": "requirement"
+        },
+        {
+          "path": "demo/verify/verify-report.md",
+          "type": "demo"
+        }
+      ],
+      "role": "standalone",
+      "parent_id": null,
+      "child_ids": []
+    },
+    "zvec-engine-array-field": {
+      "id": "REQ-20261201-001",
+      "feature": "zvec-engine 支持数组标量字段与包含式过滤（多标签）",
+      "created": "2026-12-01 10:55:27",
+      "updated": "2026-12-01 10:57:19",
+      "status": "草案",
+      "tags": [
+        "引擎",
+        "向量",
+        "基础设施"
+      ],
+      "version": 2,
+      "depends_on": [],
+      "changelog": [
+        "初始创建",
+        "2026-12-01 10:57:19 v2: 完成需求文档：能力验证结论、语法取证、两条硬约束、三处静默丢数组的修复点、分批语义、A1-A12/B1-B5 验收"
+      ],
+      "commits": [],
+      "branch": null,
+      "docs": [
+        {
+          "path": "requirement.md",
+          "type": "requirement"
+        }
+      ],
+      "role": "standalone",
+      "parent_id": null,
+      "child_ids": []
     }
   },
   "id_counters": {
@@ -3731,6 +3799,8 @@
     "REQ-20261123": 9,
     "REQ-20261124": 2,
     "REQ-20261125": 1,
-    "REQ-20261127": 1
+    "REQ-20261127": 1,
+    "REQ-20261130": 1,
+    "REQ-20261201": 1
   }
 }
